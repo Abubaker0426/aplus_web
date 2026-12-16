@@ -1,0 +1,69 @@
+﻿@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-display: var(--font-bricolage), sans-serif;
+}
+
+@theme {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-navy: #08182f;
+  --color-heading: #0f172a;
+  --color-body: #475569;
+  --color-background: #fff;
+  --color-foreground: #0f172a;
+  --color-surface: #f8fafc;
+  --color-tint: #eff6ff;
+  --color-border: #e2e8f0;
+  --color-success: #15803d;
+  --color-primary-foreground: #fff;
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 1.5rem;
+  --ease-enter: cubic-bezier(.2,.65,.3,1);
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-background text-heading antialiased; }
+  h1, h2, h3, h4, h5, h6 { @apply font-display; }
+  button, a, summary { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  :where(a, button, input, select, textarea, summary) { scroll-margin-block: 6rem; }
+  body:has(dialog[open]) { overflow: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@utility site-width {
+  @apply mx-auto w-[90%] max-w-7xl lg:w-[84%];
+}
+
+@utility section-space {
+  @apply py-12 md:py-16 lg:py-20;
+}
+
+@utility section-title {
+  @apply font-display text-[clamp(2rem,3.5vw,3rem)] leading-[1.08] font-bold tracking-[-0.045em] text-balance;
+}
+
+@utility card-title {
+  @apply font-display text-xl leading-tight font-bold tracking-tight md:text-2xl;
+}
+
+@utility eyebrow {
+  @apply text-xs font-bold tracking-[.14em] uppercase;
+}
+
+@utility form-control {
+  @apply block min-h-12 w-full min-w-0 rounded-control border border-slate-300 bg-white px-3 py-2.5 text-base font-normal text-heading aria-invalid:border-red-600;
+}
+
+@utility product-card {
+  @apply flex min-w-0 flex-col overflow-hidden rounded-panel border border-border bg-white;
+}
