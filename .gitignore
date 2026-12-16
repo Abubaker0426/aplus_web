@@ -18,6 +18,10 @@ yarn-error.log*
 
 # env files
 .env*
+.dev.vars*
+.wrangler/
+.open-next/
+*.rar
 
 # vercel
 .vercel

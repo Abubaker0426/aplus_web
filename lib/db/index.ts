@@ -7,6 +7,8 @@ const connectionString = process.env.DATABASE_URL
 const isSupabase = connectionString && new URL(connectionString).hostname.endsWith('.pooler.supabase.com')
 const pool = new Pool({
   connectionString,
+  // A Worker cannot reuse a TCP socket from another request.
+  maxUses: 1,
   ssl: isSupabase ? { ca: supabaseCA, rejectUnauthorized: true } : undefined,
 })
 
