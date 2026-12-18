@@ -3,8 +3,9 @@ import { sql } from 'drizzle-orm'
 import { samples, type Device, type Inventory } from './devices'
 
 export async function getInventory(): Promise<Inventory> {
-  if (process.env.PHONE_INVENTORY !== 'postgres') return { devices: samples, source: 'sample' }
+  // Cloudflare supplies the inventory mode at request time, after the Next.js build.
   await connection()
+  if (process.env.PHONE_INVENTORY !== 'postgres') return { devices: samples, source: 'sample' }
   try {
     const { getDb } = await import('@/lib/db')
     const { rows } = await getDb().execute<Device>(sql`
