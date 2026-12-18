@@ -12,6 +12,11 @@ postgres in wrangler.jsonc. Email alerts remain optional.
 
 ## Build and release
 
+Production connects to Supabase using the HYPERDRIVE binding. The localhost
+connection in wrangler.jsonc is only for OpenNext's local emulator. For a
+database-backed Worker preview set CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE
+in the local shell to a test database URI. Regular Next.js development uses DATABASE_URL.
+
 1. Run `npx tsc --noEmit` and `npm run build:worker`. Use Linux or WSL for OpenNext
    if Windows cannot create the standalone build's symlinks.
 2. Run `npx wrangler deploy --dry-run` to check the compressed size before release.

@@ -1,7 +1,7 @@
 ﻿'use server'
 
 import { and, eq, gt, sql } from 'drizzle-orm'
-import { db } from '@/lib/db'
+import { getDb } from '@/lib/db'
 import { contactSubmissions as enquiries } from '@/lib/db/schema'
 import { parseEnquiry, type Errors } from '@/lib/enquiries'
 
@@ -55,7 +55,7 @@ export async function submitContact(data: FormData): Promise<Result> {
   if (!process.env.DATABASE_URL) return unavailable
 
   try {
-    const result = await db.transaction(async tx => {
+    const result = await getDb().transaction(async tx => {
       const byEmail = values.method === 'Email'
       const key = byEmail ? values.email! : values.phone!
       // Serialize requests for the same reply address across server instances.

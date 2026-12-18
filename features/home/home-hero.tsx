@@ -7,7 +7,7 @@ export function HomeHero() {
     <section className="relative isolate bg-navy text-white" aria-labelledby="hero-title">
       <div className="absolute inset-x-0 bottom-0 -z-10 h-[clamp(265px,65vw,355px)] md:inset-y-0 md:left-[28%] md:h-auto">
         <Image
-          src="/mobile-shop-hero.png"
+          src="/mobile-shop-hero.webp"
           alt="A technician working on an open phone at the repair counter"
           fill
           priority
@@ -25,7 +25,7 @@ export function HomeHero() {
             Love your phone.<br /><span className="text-blue-300">Keep it longer.</span>
           </h1>
           <p className="mt-4 max-w-[48ch] leading-relaxed text-blue-100 md:mt-5 md:max-w-[min(43vw,490px)] lg:text-lg">
-            From cracked screens to worn-out batteries, we’ll help you get more life out of your phone. Ready to upgrade? Explore our pre-loved phones.
+            Visit our mobile repair shop in Palayamkottai, Tirunelveli for screen and battery replacements. Ready to upgrade? Explore our pre-loved phones.
           </p>
           <div data-motion-action className="mt-6 flex flex-wrap gap-2 sm:gap-3 md:mt-8">
             <ButtonLink href="/services" className="max-sm:flex-auto max-sm:gap-1.5 max-sm:px-2 max-sm:text-sm">

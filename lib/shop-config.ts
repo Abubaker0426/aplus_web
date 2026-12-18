@@ -1,3 +1,5 @@
+export const siteOrigin = 'https://aplus-mobiles.tirunelvelis.workers.dev'
+
 const phone = process.env.NEXT_PUBLIC_SHOP_PHONE?.trim() ?? '+91 73977 10704'
 const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, '') ?? '917397710704'
 const emails = [...new Set([

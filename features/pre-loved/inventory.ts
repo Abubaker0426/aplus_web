@@ -6,9 +6,8 @@ export async function getInventory(): Promise<Inventory> {
   if (process.env.PHONE_INVENTORY !== 'postgres') return { devices: samples, source: 'sample' }
   await connection()
   try {
-    if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing')
-    const { db } = await import('@/lib/db')
-    const { rows } = await db.execute<Device>(sql`
+    const { getDb } = await import('@/lib/db')
+    const { rows } = await getDb().execute<Device>(sql`
       SELECT id, brand, model, storage, ram, condition, battery_health AS "batteryHealth",
              price, status, images, colour, wear, history, included, documents, warranty, inspection
       FROM phone_inventory WHERE published ORDER BY brand, model, id

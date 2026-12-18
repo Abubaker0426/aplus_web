@@ -27,7 +27,7 @@ export function ServicesPage() {
             icon: <Icon aria-hidden="true" />,
           })),
         }}
-        image="/mobile-shop-hero.png"
+        image="/mobile-shop-hero.webp"
       />
 
       <RepairFinder />

@@ -22,7 +22,7 @@ const bricolage = localFont({
 export const metadata: Metadata = {
   title: 'A-Plus Mobiles | Local Mobile Repairs, Accessories & Pre-Loved Phones',
   description: 'Expert mobile repairs, genuine accessories and quality-tested pre-loved phones, with fast local service and honest pricing at A-Plus Mobiles.',
-  generator: 'v0.app',
+  verification: { google: '2P9GSodbuYoO6UxSCvXzNd6XfVwg-8-bViMULT8KPo4' },
   icons: {
     icon: [
       {
@@ -32,10 +32,6 @@ export const metadata: Metadata = {
       {
         url: '/icondark.png',
         media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icondark.svg',
-        type: 'image/svg+xml',
       },
     ],
     apple: '/icondark.png',

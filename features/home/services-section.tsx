@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { SectionHeading, width } from '@/components/common/section-heading'
 
 const offers = [
-  { title: 'Mobile repairs', href: '/services', image: '/mobile-shop-hero.png', layout: 'md:row-span-3' },
+  { title: 'Mobile repairs', href: '/services', image: '/mobile-shop-hero.webp', layout: 'md:row-span-3' },
   { title: 'Pre-loved phones', href: '/pre-loved', image: '/images/refurbished-phone-editorial.webp', layout: 'md:row-span-2' },
   { title: 'Software help', href: '/software-help', image: '/images/software-help-editorial.webp', layout: 'md:row-span-3' },
   { title: 'Accessories', href: '/accessories', image: '/images/accessories-editorial.webp', layout: 'md:row-span-2' },

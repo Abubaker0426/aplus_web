@@ -1,8 +1,9 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 
 export { AccessoriesPage as default } from '@/features/accessories/accessories-page'
 
-export const metadata: Metadata = {
-  title: 'Mobile Accessories Showcase | A-Plus Mobiles',
-  description: 'Browse phone cases, screen protectors, chargers, audio, power banks and mounts. Ask A-Plus Mobiles about prices and compatibility or visit the store.',
-}
+export const metadata = pageMetadata(
+  '/accessories',
+  'Mobile Accessories in Tirunelveli | A-Plus Mobiles',
+  'Find cases, screen protectors, chargers and power banks in Palayamkottai. Check compatibility and availability with A-Plus Mobiles before you visit.',
+)

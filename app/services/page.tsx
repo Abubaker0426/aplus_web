@@ -1,8 +1,9 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 
 export { ServicesPage as default } from '@/features/services/services-page'
 
-export const metadata: Metadata = {
-  title: 'Mobile Hardware Repair Services | A-Plus Mobiles',
-  description: 'Free diagnosis, quality replacement parts and quick turnaround for common mobile hardware repairs at A-Plus Mobiles.',
-}
+export const metadata = pageMetadata(
+  '/services',
+  'Mobile Repair Shop in Palayamkottai | A-Plus Mobiles',
+  'Get a free diagnosis for a cracked screen, worn battery or faulty charging port at A-Plus Mobiles in Palayamkottai, Tirunelveli. Ask for a repair quote.',
+)

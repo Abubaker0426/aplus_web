@@ -6,7 +6,12 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "aplus-mobiles" }],
-  "vars": { "PHONE_INVENTORY": "postgres" },
+  "hyperdrive": [{
+    "binding": "HYPERDRIVE",
+    "id": "43a31c435113460ab4666e43d85cb0da",
+    "localConnectionString": "postgres://localhost:5432/postgres"
+  }],
+  "vars": { "USE_HYPERDRIVE": "true", "PHONE_INVENTORY": "postgres" },
   "workers_dev": true,
   "minify": true
 }

@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 import { sql } from 'drizzle-orm'
 import { Plus, Smartphone } from 'lucide-react'
-import { db } from '@/lib/db'
+import { getDb } from '@/lib/db'
 import { authorized } from '@/features/mobile-admin/session'
 import { login, logout } from '@/features/mobile-admin/actions'
 import { Editor } from '@/features/mobile-admin/editor'
@@ -25,7 +25,7 @@ export default async function Mobiles({ searchParams }: { searchParams: Promise<
       </form>
     </main>
   )
-  const { rows } = await db.execute<Listing>(sql`
+  const { rows } = await getDb().execute<Listing>(sql`
     SELECT id,brand,model,price,storage,ram,condition,battery_health AS "batteryHealth",
       status,published,images,colour,wear,history,included,documents,warranty,inspection
     FROM phone_inventory ORDER BY published DESC,brand,model,id`)

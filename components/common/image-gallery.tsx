@@ -19,14 +19,18 @@ export function ImageGallery({ photos, label }: { photos: GalleryPhoto[]; label:
 
   return (
     <>
-      <div data-stagger className="mt-7 grid auto-rows-[175px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4">
+      <div data-stagger className={photos.length === 3
+        ? 'mt-7 grid gap-3 md:grid-cols-[4fr_5fr]'
+        : 'mt-7 grid auto-rows-[175px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4'}>
         {photos.map(({ src, caption }, i) => (
           <button key={src} type="button" aria-label={'Enlarge ' + caption} onClick={() => {
             setIndex(i)
             dialog.current?.showModal()
           }} className={'relative cursor-pointer overflow-hidden rounded-2xl bg-slate-100 ' +
-            (photos.length === 1 ? 'col-span-full row-span-2' : i === 0 && photos.length >= 3 ? 'col-span-2 row-span-2' : photos.length === 2 || i === 3 ? 'md:col-span-2' : '')}>
-            <Image src={src} alt={caption} fill sizes="(max-width: 768px) 90vw, 45vw" className="object-cover" />
+            (photos.length === 3
+              ? (i === 0 ? 'w-full aspect-[4/5] md:row-span-2 md:aspect-auto' : 'aspect-video w-full')
+              : photos.length === 1 ? 'col-span-full row-span-2' : i === 0 && photos.length >= 3 ? 'col-span-2 row-span-2' : photos.length === 2 || i === 3 ? 'md:col-span-2' : '')}>
+            <Image src={src} alt={caption} fill sizes="(max-width: 768px) 90vw, 45vw" className={i === 0 ? 'object-cover object-top' : 'object-cover'} />
             <Expand aria-hidden className="absolute right-3 bottom-3 size-10 rounded-full bg-slate-950/70 p-2.5 text-white" />
           </button>
         ))}

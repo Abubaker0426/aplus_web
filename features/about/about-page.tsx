@@ -20,7 +20,7 @@ export function AboutPage() {
         title="Good with phones."
         accent="Great with people."
         description="A-Plus is your local mobile shop. Bring us a cracked screen, a new phone to set up or a question you haven’t found an answer to."
-        image={about.photos[0]?.src ?? '/mobile-shop-hero.png'}
+        image={about.photos[1]?.src ?? '/mobile-shop-hero.webp'}
         action={{ label: 'Plan your visit', href: '#visit' }}
         carousel={{
           label: 'About A-Plus',

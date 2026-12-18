@@ -4,7 +4,7 @@ import { maxPhotos, maxPhotoBytes } from './photo-limits'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { sql } from 'drizzle-orm'
-import { db } from '@/lib/db'
+import { getDb } from '@/lib/db'
 import { grades } from '@/features/pre-loved/devices'
 import { authorized, cookieName, lifetime, matches, sign } from './session'
 
@@ -52,7 +52,7 @@ export async function savePhone(data: FormData): Promise<string> {
   }
   const [colour,wear,history,included,documents,warranty,inspection] = extras
   try {
-    const saved = await db.transaction(async tx => {
+    const saved = await getDb().transaction(async tx => {
       let existing: string[] = []
       if (read('id')) {
         const result = await tx.execute<{ images: string[] }>(sql`SELECT images FROM phone_inventory WHERE id=${id} FOR UPDATE`)

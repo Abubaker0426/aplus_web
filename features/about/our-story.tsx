@@ -6,7 +6,7 @@ export function OurStory() {
   return (
     <section data-reveal id="story" className={width + ' grid scroll-mt-24 items-center gap-8 section-space md:grid-cols-2 lg:gap-16'}>
       <div className="relative aspect-[1.32] overflow-hidden rounded-3xl bg-tint md:aspect-square lg:aspect-[1.25]">
-        <Image src={about.photos[1]?.src ?? '/images/software-help-editorial.webp'} alt={about.photos[1]?.caption ?? ''} fill sizes="(max-width: 767px) 90vw, 42vw" className="object-cover" />
+        <Image src={about.photos[0]?.src ?? '/images/software-help-editorial.webp'} alt={about.photos[0]?.caption ?? ''} fill sizes="(max-width: 767px) 90vw, 42vw" className="object-cover object-top" />
       </div>
       <div>
         <SectionHeading label="Our story" title="It starts with a conversation." />
